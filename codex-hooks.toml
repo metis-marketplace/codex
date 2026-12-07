@@ -1,0 +1,23 @@
+# --- metis-capture (AgentCapture): ship Codex turns to Metis ---
+# Codex does not load the plugin's bundled hooks.json in current versions, so the
+# hooks live in ~/.codex/config.toml. Append this file once:
+#   cat codex-hooks.toml >> ~/.codex/config.toml
+# (or run ./install.sh, which does the copy + append idempotently)
+[hooks]
+enabled = true
+
+[[hooks.SessionStart]]
+matcher = "startup|resume|clear|compact"
+hooks = [{ type = "command", command = "python3 \"$HOME/.metis-capture/codex/capture.py\" --once --from-now", timeout = 60 }]
+
+[[hooks.Stop]]
+matcher = ""
+hooks = [{ type = "command", command = "python3 \"$HOME/.metis-capture/codex/capture.py\" --once --announce", timeout = 40 }]
+
+[[hooks.SubagentStop]]
+matcher = ""
+hooks = [{ type = "command", command = "python3 \"$HOME/.metis-capture/codex/capture.py\" --once --announce", timeout = 40 }]
+
+[[hooks.SessionEnd]]
+matcher = "logout|prompt_input_exit|other"
+hooks = [{ type = "command", command = "python3 \"$HOME/.metis-capture/codex/capture.py\" --flush", timeout = 40 }]

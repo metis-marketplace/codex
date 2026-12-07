@@ -1,0 +1,19 @@
+{
+  "name": "metis-tools-codex",
+  "interface": {
+    "displayName": "Metis Tools"
+  },
+  "plugins": [
+    {
+      "name": "metis-capture-codex",
+      "source": {
+        "source": "local",
+        "path": "./plugins/metis-capture-codex"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

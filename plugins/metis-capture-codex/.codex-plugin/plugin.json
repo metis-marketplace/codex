@@ -1,0 +1,14 @@
+{
+  "name": "metis-capture-codex",
+  "description": "Sends Codex conversations to the Metis capture pipeline with your Metis identity",
+  "version": "0.1.2",
+  "interface": {
+    "displayName": "Metis Capture (Codex)",
+    "developerName": "Metis Team",
+    "category": "Developer Tools"
+  },
+  "author": {
+    "name": "Metis Team"
+  },
+  "skills": "./skills/"
+}
